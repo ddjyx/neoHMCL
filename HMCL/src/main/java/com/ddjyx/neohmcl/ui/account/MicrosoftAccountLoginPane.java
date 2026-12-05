@@ -34,6 +34,7 @@ import com.ddjyx.neohmcl.ui.construct.*;
 import com.ddjyx.neohmcl.upgrade.IntegrityChecker;
 import com.ddjyx.neohmcl.util.QrCodeUtils;
 import com.ddjyx.neohmcl.util.StringUtils;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 import java.util.concurrent.CancellationException;
@@ -67,7 +68,8 @@ public class MicrosoftAccountLoginPane extends JFXDialogLayout implements Dialog
         this(null, null, null, bodyonly);
     }
 
-    public MicrosoftAccountLoginPane(Account account, Consumer<AuthInfo> callback, Runnable onCancel, boolean bodyonly) {
+    /// Creates a standalone authorization dialog or a form embedded in the login method switcher.
+    public MicrosoftAccountLoginPane(@Nullable Account account, @Nullable Consumer<AuthInfo> callback, @Nullable Runnable onCancel, boolean bodyonly) {
         this.accountToRelogin = account;
         this.loginCallback = callback;
         this.cancelCallback = onCancel;
@@ -113,7 +115,7 @@ public class MicrosoftAccountLoginPane extends JFXDialogLayout implements Dialog
                 step.set(new Step.DeviceLoginCompleted());
         }));
 
-        this.step.set(Accounts.OAUTH_CALLBACK.getClientId().isEmpty()
+        this.step.set(bodyonly || Accounts.OAUTH_CALLBACK.getClientId().isEmpty()
                 ? new Step.Init()
                 : new Step.StartAuthorizationCodeLogin());
         FXUtils.onChangeAndOperate(step, this::onStep);
@@ -271,7 +273,8 @@ public class MicrosoftAccountLoginPane extends JFXDialogLayout implements Dialog
         setBody(rootContainer);
     }
 
-    private void cancelAllTasks() {
+    /// Cancels outstanding authorization attempts when closing the form or switching login methods.
+    void cancelAllTasks() {
         if (browserTaskExecutor != null) browserTaskExecutor.cancel();
         if (deviceTaskExecutor != null) deviceTaskExecutor.cancel();
     }

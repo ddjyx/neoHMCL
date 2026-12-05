@@ -27,6 +27,9 @@ jobs:
           - ubuntu-latest
           - windows-latest
           - macos-latest
+        include:
+          - os: ubuntu-latest
+            build-prefix: xvfb-run --auto-servernum
 
     env:
       VERSION_TYPE: stable
@@ -48,7 +51,7 @@ jobs:
 
       - name: Build
         shell: bash
-        run: ./gradlew build --no-daemon --parallel --stacktrace
+        run: ${{ matrix.build-prefix }} ./gradlew build --no-daemon --parallel --stacktrace
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7

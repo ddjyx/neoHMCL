@@ -14,6 +14,8 @@ import com.ddjyx.neohmcl.auth.OAuth;
 import com.ddjyx.neohmcl.auth.ServerDisconnectException;
 import com.ddjyx.neohmcl.auth.ServerResponseMalformedException;
 import com.ddjyx.neohmcl.auth.yggdrasil.CompleteGameProfile;
+import com.ddjyx.neohmcl.auth.yggdrasil.GameProfile;
+import com.ddjyx.neohmcl.auth.session.SessionAccount;
 import com.ddjyx.neohmcl.auth.yggdrasil.RemoteAuthenticationException;
 import com.ddjyx.neohmcl.auth.yggdrasil.Texture;
 import com.ddjyx.neohmcl.auth.yggdrasil.TextureType;
@@ -170,6 +172,25 @@ public class MicrosoftService {
             return Optional.ofNullable(
                     HttpRequest.GET("https://api.minecraftservices.com/minecraft/profile")
                             .authorization(authorization).getJson(MinecraftProfileResponse.class));
+        } catch (IOException e) {
+            throw new ServerDisconnectException(e);
+        } catch (JsonParseException e) {
+            throw new ServerResponseMalformedException(e);
+        }
+    }
+
+    /// Resolves the Java Edition profile owned by a Minecraft Services bearer token.
+    public static GameProfile getSessionProfile(String accessToken) throws AuthenticationException {
+        try {
+            MinecraftProfileResponse profile = getMinecraftProfile("Bearer", accessToken);
+            handleErrorResponse(profile);
+            if (profile.name.isBlank())
+                throw new ServerResponseMalformedException("Profile name is missing");
+            return new GameProfile(profile.id, profile.name);
+        } catch (ResponseCodeException e) {
+            if (e.getResponseCode() == 401 || e.getResponseCode() == 403)
+                throw new SessionAccount.InvalidTokenException();
+            throw new ServerDisconnectException(e);
         } catch (IOException e) {
             throw new ServerDisconnectException(e);
         } catch (JsonParseException e) {

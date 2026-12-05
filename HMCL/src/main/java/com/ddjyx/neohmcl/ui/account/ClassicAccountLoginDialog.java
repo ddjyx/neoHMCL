@@ -13,6 +13,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import com.ddjyx.neohmcl.auth.AuthInfo;
 import com.ddjyx.neohmcl.auth.ClassicAccount;
+import com.ddjyx.neohmcl.auth.session.SessionAccount;
 import com.ddjyx.neohmcl.auth.NoSelectedCharacterException;
 import com.ddjyx.neohmcl.setting.Accounts;
 import com.ddjyx.neohmcl.task.Schedulers;
@@ -35,6 +36,7 @@ public class ClassicAccountLoginDialog extends StackPane {
     private final Label lblCreationWarning = new Label();
     private final JFXProgressBar progressBar;
 
+    /// Prompts for the credential needed to renew the specified account.
     public ClassicAccountLoginDialog(ClassicAccount oldAccount, Consumer<AuthInfo> success, Runnable failed) {
         this.oldAccount = oldAccount;
         this.success = success;
@@ -47,7 +49,7 @@ public class ClassicAccountLoginDialog extends StackPane {
         JFXDialogLayout dialogLayout = new JFXDialogLayout();
 
         {
-            dialogLayout.setHeading(new Label(i18n("login.enter_password")));
+            dialogLayout.setHeading(new Label(i18n(oldAccount instanceof SessionAccount ? "account.methods.session.renew" : "login.enter_password")));
         }
 
         {
@@ -60,7 +62,7 @@ public class ClassicAccountLoginDialog extends StackPane {
             txtPassword.setOnAction(e -> onAccept());
             txtPassword.getValidators().add(new RequiredValidator());
             txtPassword.setLabelFloat(true);
-            txtPassword.setPromptText(i18n("account.password"));
+            txtPassword.setPromptText(i18n(oldAccount instanceof SessionAccount ? "account.methods.session.token" : "account.password"));
 
             body.getChildren().setAll(usernameLabel, txtPassword);
             dialogLayout.setBody(body);

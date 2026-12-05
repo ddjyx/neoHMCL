@@ -43,6 +43,7 @@ import com.ddjyx.neohmcl.upgrade.IntegrityChecker;
 import com.ddjyx.neohmcl.util.StringUtils;
 import com.ddjyx.neohmcl.util.javafx.BindingMapping;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Unmodifiable;
 
 import java.util.*;
 import java.util.concurrent.CountDownLatch;
@@ -79,20 +80,15 @@ public class CreateAccountPane extends JFXDialogLayout implements DialogAware {
         this((AccountFactory<?>) null);
     }
 
-    public CreateAccountPane(AccountFactory<?> factory) {
+    /// Opens a particular login method, or offers the available methods when none is specified.
+    public CreateAccountPane(@Nullable AccountFactory<?> factory) {
+        @Unmodifiable List<AccountFactory<?>> availableFactories = AccountListPage.RESTRICTED.get()
+                ? List.of(Accounts.FACTORY_MICROSOFT, Accounts.FACTORY_SESSION) : Accounts.FACTORIES;
         if (factory == null) {
-            if (AccountListPage.RESTRICTED.get()) {
-                showMethodSwitcher = false;
-                factory = Accounts.FACTORY_MICROSOFT;
-            } else {
-                showMethodSwitcher = true;
-                String preferred = settings().preferredLoginTypeProperty().get();
-                try {
-                    factory = Accounts.getAccountFactory(preferred);
-                } catch (IllegalArgumentException e) {
-                    factory = Accounts.FACTORY_OFFLINE;
-                }
-            }
+            showMethodSwitcher = true;
+            @Nullable String preferred = settings().preferredLoginTypeProperty().get();
+            factory = availableFactories.stream().filter(f -> Accounts.getLoginType(f).equals(preferred))
+                    .findFirst().orElse(availableFactories.get(0));
         } else {
             showMethodSwitcher = false;
         }
@@ -133,12 +129,12 @@ public class CreateAccountPane extends JFXDialogLayout implements DialogAware {
         }
 
         if (showMethodSwitcher) {
-            TabItem<?>[] tabs = new TabItem<?>[Accounts.FACTORIES.size()];
+            TabItem<?>[] tabs = new TabItem<?>[availableFactories.size()];
             var tabToFactory = new IdentityHashMap<TabItem<?>, AccountFactory<?>>();
 
             @Nullable TabItem<?> selected = null;
             for (int i = 0; i < tabs.length; i++) {
-                AccountFactory<?> f = Accounts.FACTORIES.get(i);
+                AccountFactory<?> f = availableFactories.get(i);
                 TabItem<Node> tab = new TabItem<>();
                 tabs[i] = tab;
 
@@ -273,8 +269,11 @@ public class CreateAccountPane extends JFXDialogLayout implements DialogAware {
         fireEvent(new DialogCloseEvent());
     }
 
+    /// Replaces the credential form and cancels authorization started by the previous Microsoft tab.
     private void initDetailsPane() {
         if (detailsPane != null) {
+            if (detailsPane instanceof MicrosoftAccountLoginPane microsoftPane)
+                microsoftPane.cancelAllTasks();
             btnAccept.disableProperty().unbind();
             detailsContainer.getChildren().remove(detailsPane);
             lblErrorMessage.setText("");
@@ -326,6 +325,7 @@ public class CreateAccountPane extends JFXDialogLayout implements DialogAware {
         private @Nullable JFXTextField txtUUID;
         private final BooleanBinding valid;
 
+        /// Builds the fields required by the selected login method and binds their validation.
         public AccountDetailsInputPane(AccountFactory<?> factory, Runnable onAction) {
             this.factory = factory;
 
@@ -446,11 +446,14 @@ public class CreateAccountPane extends JFXDialogLayout implements DialogAware {
             }
 
             if (factory.getLoginType().requiresPassword) {
-                Label lblPassword = new Label(i18n("account.password"));
+                boolean sessionLogin = factory.getLoginType() == AccountFactory.AccountLoginType.ACCESS_TOKEN;
+                Label lblPassword = new Label(i18n(sessionLogin ? "account.methods.session.token" : "account.password"));
                 setHalignment(lblPassword, HPos.LEFT);
                 add(lblPassword, 0, rowIndex);
 
                 txtPassword = new JFXPasswordField();
+                if (sessionLogin)
+                    txtPassword.setPromptText(i18n("account.methods.session.prompt"));
                 txtPassword.setValidators(new RequiredValidator());
                 setValidateWhileTextChanged(txtPassword, true);
                 txtPassword.setOnAction(e -> onAction.run());
@@ -570,9 +573,12 @@ public class CreateAccountPane extends JFXDialogLayout implements DialogAware {
             return valid;
         }
 
+        /// Focuses the first credential field when the form opens.
         public void focus() {
             if (txtUsername != null) {
                 txtUsername.requestFocus();
+            } else if (txtPassword != null) {
+                txtPassword.requestFocus();
             }
         }
     }

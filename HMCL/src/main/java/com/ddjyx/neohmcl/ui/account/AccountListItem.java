@@ -19,6 +19,7 @@ import com.ddjyx.neohmcl.auth.CredentialExpiredException;
 import com.ddjyx.neohmcl.auth.authlibinjector.AuthlibInjectorAccount;
 import com.ddjyx.neohmcl.auth.authlibinjector.AuthlibInjectorServer;
 import com.ddjyx.neohmcl.auth.offline.OfflineAccount;
+import com.ddjyx.neohmcl.auth.session.SessionAccount;
 import com.ddjyx.neohmcl.auth.yggdrasil.CompleteGameProfile;
 import com.ddjyx.neohmcl.auth.yggdrasil.TextureType;
 import com.ddjyx.neohmcl.setting.Accounts;
@@ -50,6 +51,7 @@ public class AccountListItem extends RadioButton {
     private final StringProperty title = new SimpleStringProperty();
     private final StringProperty subtitle = new SimpleStringProperty();
 
+    /// Displays the profile and, for password-based accounts, the separate login identity.
     public AccountListItem(Account account) {
         this.account = account;
         getStyleClass().clear();
@@ -70,7 +72,7 @@ public class AccountListItem extends RadioButton {
             String name = account.getProfileName();
             return StringUtils.isBlank(name) ? account.getProfileID().toString() : name;
         }, account);
-        if (account instanceof ClassicAccount classicAccount) {
+        if (account instanceof ClassicAccount classicAccount && !(account instanceof SessionAccount)) {
             title.bind(Bindings.concat(profileName, " - ", classicAccount.getLoginName()));
         } else {
             title.bind(profileName);

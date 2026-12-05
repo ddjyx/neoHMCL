@@ -22,6 +22,9 @@ public abstract class AccountFactory<T extends Account> {
          */
         USERNAME(true, false),
 
+        /// The factory expects a Minecraft access token in the masked credential field.
+        ACCESS_TOKEN(false, true),
+
         /**
          * AccountFactory needs both username and password for credential verification.
          */

@@ -87,6 +87,12 @@ public final class AccountListPage extends DecoratorAnimatedPage implements Deco
             }
         });
 
+        AdvancedListItem sessionItem = new AdvancedListItem();
+        sessionItem.getStyleClass().add("navigation-drawer-item");
+        sessionItem.setTitle(i18n("account.methods.session"));
+        sessionItem.setLeftIcon(SVG.CONTENT_PASTE);
+        sessionItem.setOnAction(e -> Controllers.dialog(new CreateAccountPane(Accounts.FACTORY_SESSION)));
+
         InvalidationListener buildSidebarListener = observable -> {
             boolean restricted = RESTRICTED.get();
 
@@ -94,7 +100,8 @@ public final class AccountListPage extends DecoratorAnimatedPage implements Deco
 
             getSidebar()
                     .startCategory(i18n("account.create").toUpperCase(Locale.ROOT))
-                    .add(microsoftItem);
+                    .add(microsoftItem)
+                    .add(sessionItem);
 
             AdvancedListItem offlineItem = new AdvancedListItem();
             offlineItem.getStyleClass().add("navigation-drawer-item");
