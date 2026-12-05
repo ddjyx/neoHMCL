@@ -442,7 +442,8 @@ public final class TaskListPane extends StackPane {
     private static final class ProgressListNode extends Node {
         private final String title;
         private final StringProperty message = new SimpleStringProperty("");
-                private final DoubleProperty progress = new SimpleDoubleProperty(0.0);
+        /// Task completion fraction observed by the percentage label.
+        private final DoubleProperty progress = new SimpleDoubleProperty(0.0);
 
         private ProgressListNode(Task<?> task) {
             this.title = task.getName();
