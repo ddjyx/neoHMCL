@@ -6,6 +6,8 @@
 
 <p align="center"><strong>更快下载 · 更少打扰 · 与 HMCL 完全兼容的 Minecraft 启动器</strong></p>
 
+<p align="center"><a href="https://neohmcl.pages.dev/">项目官网</a> · <a href="https://neohmcl.pages.dev/#downloads">下载启动器</a></p>
+
 <div align="center">
 
 [![GitHub](https://img.shields.io/badge/GitHub-repo-blue?style=flat-square&logo=github)](https://github.com/ddjyx/neoHMCL)

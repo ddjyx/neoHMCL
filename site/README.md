@@ -11,6 +11,15 @@ python -m http.server 8765 --bind 127.0.0.1 --directory site/dist
 
 ## 部署到 Cloudflare Pages
 
+当前官网为 [neohmcl.pages.dev](https://neohmcl.pages.dev/)，使用 Pages 直接上传。维护者可以从仓库根目录运行以下命令更新生产站点。
+
+```sh
+python site/build.py
+npx wrangler@4 pages deploy site/dist --project-name neohmcl --branch main
+```
+
+## 新建站点
+
 在 Cloudflare 控制台的 **Workers 和 Pages → 创建应用 → Pages** 中选择一种方式。
 
 - **直接上传**。上传 `site/dist` 文件夹，或上传以 `index.html` 为根文件的 ZIP 包，点击部署。以后发版时重新构建并上传到同一项目。
