@@ -93,3 +93,9 @@ jobs:
             --repo "${GITHUB_REPOSITORY}" \
             --title "neoHMCL ${GITHUB_REF_NAME#v}" \
             --generate-notes
+
+      - name: Rebuild the download site after release
+        env:
+          PAGES_DEPLOY_HOOK: ${{ secrets.PAGES_DEPLOY_HOOK }}
+        if: env.PAGES_DEPLOY_HOOK != ''
+        run: curl --fail --silent --show-error --retry 3 --request POST --output /dev/null "$PAGES_DEPLOY_HOOK"
