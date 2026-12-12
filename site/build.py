@@ -58,11 +58,27 @@ def build(output):
     shutil.copytree(SITE / "media", output / "media")
     images = ROOT / "HMCL/src/main/resources/assets/img"
     shutil.copyfile(images / "icon@4x.png", output / "media/icon.png")
-    shutil.copyfile(images / "wallpapers/2021-08-26.jpg", output / "media/lake.jpg")
+    shutil.copyfile(images / "wallpapers/2016-02-25.jpg", output / "media/dusk.jpg")
     shutil.copyfile(ROOT / "LICENSE", output / "license.txt")
     shutil.copyfile(SITE / "style.css", output / "style.css")
     shutil.copyfile(SITE / "_headers", output / "_headers")
-    (output / "404.html").write_text('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>页面不存在 · neoHMCL</title><h1>页面不存在</h1><a href="/">返回 neoHMCL 首页下载当前版本</a></html>', encoding="utf-8")
+    (output / "404.html").write_text(
+        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        "<title>页面不存在 · neoHMCL</title><style>"
+        "html{color-scheme:light}body{margin:0;min-height:100vh;display:grid;place-items:center;"
+        "background:#0d3a33;color:#f3f0e3;font:16px/1.75 'PingFang SC','Microsoft YaHei',sans-serif}"
+        "main{width:min(560px,calc(100% - 48px));padding:64px 0}"
+        ".code{margin:0;color:#d9ff8a;font:600 14px/1 'Cascadia Mono',Consolas,monospace;letter-spacing:.2em}"
+        "h1{margin:18px 0 12px;font-size:clamp(40px,9vw,64px);line-height:1.05;letter-spacing:-.04em}"
+        "p{margin:0 0 28px;color:#b9cec3}"
+        "a{display:inline-block;padding:14px 22px;background:#d9ff8a;color:#082823;font-weight:700;text-decoration:none}"
+        "a:hover{background:#e7ffb2}</style></head><body><main>"
+        '<p class="code">404</p><h1>页面不存在</h1>'
+        '<p>这个地址没有内容，回到首页下载当前版本。</p>'
+        '<a href="/">返回 neoHMCL 首页</a></main></body></html>',
+        encoding="utf-8",
+    )
 
     download_dir = output / "downloads" / tag
     download_dir.mkdir(parents=True)
@@ -85,7 +101,13 @@ def build(output):
         size = f"{path.stat().st_size / (1024 * 1024):.1f}"
         if extension == "exe":
             values.update(exe_path=url, exe_size=size)
-        links.append(f'<a class="file" href="{url}" download><strong>{label}<b aria-hidden="true">↓</b></strong><span>.{extension} · {size} MiB</span></a>')
+        badge = '<span class="tag">推荐</span>' if extension == "exe" else ""
+        links.append(
+            f'          <li><a class="pkg" href="{url}" download>'
+            f'<span class="pkg-name">{label}{badge}</span>'
+            f'<span class="pkg-meta">.{extension} · {size} MiB</span>'
+            f'<span class="pkg-go" aria-hidden="true">↓</span></a></li>'
+        )
     page = (SITE / "index.html").read_text(encoding="utf-8")
     for key, value in values.items():
         page = page.replace("{{" + key + "}}", html.escape(value, quote=True))
