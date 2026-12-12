@@ -3,43 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#153e38">
-  <meta name="description" content="下载 neoHMCL，一款兼容 HMCL 实例、支持分片下载的开源 Minecraft Java 版启动器。">
+  <meta name="theme-color" content="#0d3a33">
+  <meta name="description" content="neoHMCL 是一款兼容 HMCL 实例、支持分片下载的开源 Minecraft Java 版启动器。下载 Windows、macOS 和 Linux 版本。">
+  <meta property="og:title" content="neoHMCL · Minecraft Java 版启动器">
+  <meta property="og:description" content="沿用已有的 HMCL 实例和整合包，分片下载游戏资源。从全新首页，一键进入你的世界。">
+  <meta property="og:image" content="media/home-new.png">
+  <meta property="og:type" content="website">
   <title>neoHMCL · Minecraft Java 版启动器</title>
   <link rel="icon" href="media/icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-  <header class="wrap bar">
-    <a class="brand" href="#top"><img src="media/icon.png" width="42" height="42" alt="">neoHMCL</a>
-    <nav aria-label="主导航"><a href="#downloads">下载</a><a href="#news">项目动态</a><a href="https://github.com/ddjyx/neoHMCL">GitHub ↗</a></nav>
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top"><img src="media/icon.png" width="38" height="38" alt="">neoHMCL</a>
+      <nav aria-label="主导航">
+        <a href="#downloads">下载</a>
+        <a href="#news">动态</a>
+        <a href="https://github.com/ddjyx/neoHMCL">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
-  <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="intro">
-        <p class="version"><span aria-hidden="true"></span> 正式版 {{version}}</p>
-        <h1 id="hero-title">neoHMCL</h1>
-        <p class="subtitle">Minecraft Java 版启动器</p>
-        <p class="summary">分片下载游戏资源，沿用已有的 HMCL 实例和整合包。从全新首页，一键进入你的世界。</p>
-        <div class="actions"><a class="primary" href="{{exe_path}}" download><span aria-hidden="true">↓</span> 下载 Windows 版</a><a class="more" href="#downloads">其他系统 ↓</a></div>
-        <small>Windows 可执行文件 · {{exe_size}} MiB</small>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="stamp"><span aria-hidden="true"></span>正式版 {{version}}</p>
+          <h1 id="hero-title">neoHMCL</h1>
+          <p class="lead">Minecraft Java 版启动器</p>
+          <p class="desc">沿用已有的 HMCL 实例、存档和账户，分片下载游戏资源。全新首页把常用入口移到顶栏，打开就能进游戏。</p>
+          <div class="cta">
+            <a class="btn" href="{{exe_path}}" download><span aria-hidden="true">↓</span> 下载 Windows 版</a>
+            <a class="ghost" href="#downloads">其他系统</a>
+          </div>
+          <p class="note">Windows 安装包 · {{exe_size}} MiB · 开源免费</p>
+        </div>
+        <figure class="hero-stage">
+          <div class="shot">
+            <div class="shot-frame">
+              <img class="is-on" data-shot="new" src="media/home-new.png" width="998" height="608" alt="neoHMCL 全新首页：顶部导航，左侧账户与启动面板，右侧工作区" fetchpriority="high">
+              <img data-shot="classic" src="media/home-classic.png" width="995" height="614" alt="neoHMCL 经典首页：左侧栏列出账户、实例、下载和设置，右侧显示游戏壁纸" aria-hidden="true" loading="lazy">
+            </div>
+            <div class="switch" role="group" aria-label="切换首页布局预览">
+              <button type="button" data-layout="new" aria-pressed="true">全新首页</button>
+              <button type="button" data-layout="classic" aria-pressed="false">经典侧栏</button>
+            </div>
+          </div>
+        </figure>
       </div>
-      <div class="landscape" role="img" aria-label="启动器内置壁纸中的 Minecraft 白桦林与湖岸"><div class="window"><div></div></div></div>
     </section>
-    <section class="downloads" id="downloads" aria-labelledby="downloads-title"><div class="wrap">
-      <div class="section-head"><h2 id="downloads-title">下载启动器</h2><a href="{{release_url}}">GitHub 备用下载 ↗</a></div>
-      <p>选择适合系统的文件，从本站直接下载 {{version}}。</p>
-      <div class="files">{{files}}</div>
-      <div class="footlinks"><a href="checksums.txt">SHA-256 校验清单 ↗</a><a href="{{source_url}}">对应版本源码 ↗</a></div>
-    </div></section>
-    <section class="news wrap" id="news" aria-labelledby="news-title">
-      <div class="section-head"><h2 id="news-title">项目动态</h2></div>
-      <div class="posters">
-        <article><a href="media/new-home.png"><img src="media/new-home.png" width="1200" height="1500" loading="lazy" alt="查看全新首页海报原图"></a><h3>全新首页</h3><p>启动、下载和设置移到了顶栏。偏爱经典侧栏？在「设置 → 外观 → 首页布局」中即可切换。</p></article>
-        <article><a href="media/session-login.png"><img src="media/session-login.png" width="1080" height="1350" loading="lazy" alt="查看会话登录功能预告海报原图"></a><h3>会话登录 <small>功能预告</small></h3><p>计划支持使用自己的 Minecraft 访问令牌登录 Java 版角色。</p></article>
+
+    <section class="features" aria-label="主要特性">
+      <div class="wrap feature-grid">
+        <div class="feature">
+          <h2>分片下载</h2>
+          <p>游戏和运行库按块下载，网络中断后可以继续，不必从头再来。</p>
+        </div>
+        <div class="feature">
+          <h2>沿用原有实例</h2>
+          <p>已有的版本、整合包、存档和账户直接可用，不需要迁移数据。</p>
+        </div>
+        <div class="feature">
+          <h2>两种首页布局</h2>
+          <p>全新顶栏首页和经典侧栏首页都在，随时在设置里换回来。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="downloads" id="downloads" aria-labelledby="downloads-title">
+      <div class="wrap">
+        <div class="downloads-head">
+          <h2 id="downloads-title">下载启动器</h2>
+          <a class="fallback" href="{{release_url}}">GitHub 备用下载 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="downloads-intro">选择你的系统，从本站直接下载 {{version}}。每个文件都在构建时核对 SHA-256。</p>
+        <ul class="files">
+{{files}}
+        </ul>
+        <p class="files-note">不确定选哪个？Windows 用户下载 .exe 安装包；其他系统选 .jar 时需要先装好 Java。</p>
+        <nav class="footlinks" aria-label="下载相关链接">
+          <a href="checksums.txt">SHA-256 校验清单 <span aria-hidden="true">↗</span></a>
+          <a href="{{source_url}}">对应版本源码 <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="news" id="news" aria-labelledby="news-title">
+      <div class="wrap">
+        <h2 id="news-title">项目动态</h2>
+        <div class="news-grid">
+          <article>
+            <a class="thumb" href="media/new-home.png"><img src="media/new-home.png" width="1200" height="1500" loading="lazy" alt="打开全新首页海报原图"></a>
+            <div class="body">
+              <h3>全新首页</h3>
+              <p>启动、下载和设置移到顶栏，首页变成账户与实例面板。不习惯的话，在「设置 → 外观 → 首页布局」切回经典侧栏。</p>
+              <a class="more" href="media/new-home.png">查看海报原图 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article>
+            <a class="thumb" href="media/session-login.png"><img src="media/session-login.png" width="1080" height="1350" loading="lazy" alt="打开会话登录功能预告海报原图"></a>
+            <div class="body">
+              <h3>会话登录 <span class="tag">功能预告</span></h3>
+              <p>计划支持使用自己的 Minecraft 访问令牌登录 Java 版角色，省去反复登录的麻烦。</p>
+              <a class="more" href="media/session-login.png">查看海报原图 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><strong>neoHMCL</strong><p>基于 Hello Minecraft! Launcher 的独立非官方衍生项目。原项目版权归 The HMCL Authors 所有。</p><a href="license.txt">开源许可证</a><a href="https://github.com/ddjyx/neoHMCL/issues">问题反馈 ↗</a></div></footer>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="foot-brand" href="#top"><img src="media/icon.png" width="30" height="30" alt="">neoHMCL</a>
+          <p>基于 Hello Minecraft! Launcher 的独立非官方衍生项目。原项目版权归 The HMCL Authors 所有。</p>
+        </div>
+        <nav class="foot-links" aria-label="页脚链接">
+          <a href="license.txt">开源许可证</a>
+          <a href="https://github.com/ddjyx/neoHMCL/issues">问题反馈 <span aria-hidden="true">↗</span></a>
+          <a href="{{source_url}}">版本源码 <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+      <div class="bottom"><span>neoHMCL {{version}}</span><span>Minecraft 是 Mojang Studios 的商标。</span></div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const shots = document.querySelectorAll("[data-shot]");
+      const buttons = document.querySelectorAll("[data-layout]");
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          shots.forEach((shot) => {
+            const on = shot.dataset.shot === button.dataset.layout;
+            shot.classList.toggle("is-on", on);
+            shot.setAttribute("aria-hidden", String(!on));
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
