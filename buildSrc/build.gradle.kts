@@ -19,6 +19,7 @@ dependencies {
     implementation("org.apache.maven:maven-artifact:3.9.16")
 
     testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.hmclauncher)
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
@@ -33,6 +34,7 @@ tasks.withType<JavaCompile> {
 
 tasks.test {
     useJUnitPlatform()
+    systemProperty("neohmcl.iconDirectory", rootProject.file("../HMCL/src/main/resources/assets/img").absolutePath)
     // ProjectBuilder injects compatibility classes through java.lang on modular JDKs.
     jvmArgs("--add-opens=java.base/java.lang=ALL-UNNAMED")
 }

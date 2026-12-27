@@ -59,7 +59,7 @@ jobs:
           name: neoHMCL-${{ matrix.os }}-${{ github.sha }}
           if-no-files-found: error
           path: |
-            HMCL/build/libs/HMCL-*
+            HMCL/build/libs/neoHMCL-*
             !HMCL/build/libs/**/*.asc
 
   release:
