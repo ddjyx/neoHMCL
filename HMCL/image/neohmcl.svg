@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>neoHMCL</title>
+  <defs>
+    <linearGradient id="tile" x1="0" x2="0.85" y1="0" y2="1">
+      <stop stop-color="#195549"/>
+      <stop offset="1" stop-color="#0A302B"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#F1FFD0"/>
+      <stop offset="1" stop-color="#C6F676"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#tile)"/>
+  <rect x="11" y="11" width="234" height="234" rx="49" fill="none" stroke="#82B49F" stroke-opacity=".35" stroke-width="2"/>
+  <!-- Pixel-cut N: a forward diagonal joining two upright columns. -->
+  <path d="M60 184V72H91L156 134V72H196V184H165L100 122V184Z" fill="url(#mark)"/>
+  <path d="M60 184V195H100V184ZM165 184V195H196V184Z" fill="#72BD71"/>
+  <path d="M100 122L165 184V195L100 133Z" fill="#8DCB74"/>
+  <!-- A single pixel above the diagonal hints at the next block. -->
+  <path d="M176 44H196V64H176Z" fill="#9AE7AD"/>
+</svg>

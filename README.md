@@ -82,7 +82,7 @@ v3.20 引入了全新的 neoHMCL 首页布局：顶部导航栏取代了原有�
 | --- | --- |
 | 代码基线 | 与上游 `HMCL-dev/HMCL` 的 `main` 分支保持一致 |
 | 已完成的改动 | 全新的 neoHMCL 首页 UI（顶部导航栏布局，可在设置中与经典侧边栏布局切换）、应用显示名改为 neoHMCL（窗口标题、About 页面、认证页面、Linux 包描述）、移除上游自动更新检查、单文件 HTTP Range 分片并发下载与聚合进度、仓库与 Issue 模板整理、移除上游专属的发布/镜像 CI |
-| 尚未进行的改动 | 图标、可执行文件名仍沿用上游 |
+| 独立品牌 | neoHMCL 图标（应用、Windows EXE、Linux 桌面和官网）及构建产物名称 |
 | 兼容性 | 功能、配置格式与上游完全兼容 |
 
 ## 适用人群
@@ -102,9 +102,11 @@ v3.20 引入了全新的 neoHMCL 首页布局：顶部导航栏取代了原有�
 
 构建产物位于 `HMCL/build/libs/`：
 
-- `HMCL-<version>.jar` — 可执行 JAR
-- `HMCL-<version>.exe` — Windows 安装包
-- `HMCL-<version>.sh` / `.deb` — Linux 启动脚本与安装包
+- `neoHMCL-<version>.jar` — 可执行 JAR
+- `neoHMCL-<version>.exe` — Windows 安装包
+- `neoHMCL-<version>.sh` / `.deb` — Linux 启动脚本与安装包
+
+发行文件统一使用 neoHMCL 名称；原有 HMCL 数据目录、环境变量、Debian 包标识和命令别名保持不变，以兼容已有配置和安装。图标源文件为 `HMCL/image/neohmcl.svg`。
 
 只运行启动器（不打包）：
 

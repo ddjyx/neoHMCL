@@ -10,6 +10,7 @@ import com.ddjyx.neohmcl.gradle.l10n.SyncTranslations
 import com.ddjyx.neohmcl.gradle.l10n.UpsideDownTranslate
 import com.ddjyx.neohmcl.gradle.pack.CreateDeb
 import com.ddjyx.neohmcl.gradle.pack.ReleaseType
+import com.ddjyx.neohmcl.gradle.pack.WindowsLauncherBranding
 import com.ddjyx.neohmcl.gradle.utils.PropertiesUtils
 import com.ddjyx.neohmcl.gradle.utils.OfficialBuildValueSource
 import java.net.URI
@@ -57,6 +58,7 @@ if (buildNumber != null) {
 }
 
 val embedResources = configurations.register("embedResources")
+val windowsLauncher = configurations.register("windowsLauncher")
 
 dependencies {
     implementation(project(":HMCLCore"))
@@ -72,7 +74,7 @@ dependencies {
     testImplementation(libs.jimfs)
 
     if (launcherExe.isBlank()) {
-        implementation(libs.hmclauncher)
+        add(windowsLauncher.name, libs.hmclauncher)
     }
 
     embedResources(libs.authlib.injector)
@@ -182,6 +184,7 @@ val createPropertiesFile = tasks.register<WriteProperties>("createPropertiesFile
 }
 
 tasks.jar {
+    archiveBaseName.set("neoHMCL")
     enabled = false
     dependsOn(tasks["shadowJar"])
 }
@@ -191,6 +194,7 @@ val jarPath = tasks.jar.get().archiveFile.get().asFile
 tasks.shadowJar {
     dependsOn(createPropertiesFile)
 
+    archiveBaseName.set("neoHMCL")
     archiveClassifier.set(null as String?)
 
     exclude("**/package-info.class")
@@ -223,7 +227,7 @@ tasks.shadowJar {
 
     if (launcherExe.isNotBlank()) {
         into("assets") {
-            from(file(launcherExe))
+            from(file(launcherExe)) { rename { "HMCLauncher.exe" } }
         }
     }
 
@@ -233,7 +237,33 @@ tasks.shadowJar {
     }
 }
 
+// The native wrapper is a resource-only dependency. Embed a branded copy in
+// the JAR so the generated EXE and ExecutableHeaderHelper use identical bytes.
+val launcherIconDir = layout.projectDirectory.dir("src/main/resources/assets/img")
+val brandedLauncher = layout.buildDirectory.file("generated/windows-launcher/HMCLauncher.exe")
+val brandWindowsLauncher = tasks.register("brandWindowsLauncher") {
+    onlyIf { launcherExe.isBlank() }
+    inputs.files(windowsLauncher)
+    inputs.files(listOf("icon-title.png", "icon.png", "icon-title@2x.png", "icon@8x.png")
+        .map { launcherIconDir.file(it) })
+    outputs.file(brandedLauncher)
+    doLast {
+        val wrapper = ZipFile(windowsLauncher.get().singleFile).use { zip ->
+            val entry = zip.getEntry("assets/HMCLauncher.exe")
+                ?: throw GradleException("HMCLauncher.exe not found in dependency")
+            zip.getInputStream(entry).use { it.readBytes() }
+        }
+        val output = brandedLauncher.get().asFile
+        output.parentFile.mkdirs()
+        output.writeBytes(WindowsLauncherBranding.replaceIcons(wrapper, launcherIconDir.asFile.toPath()))
+    }
+}
+
 tasks.processResources {
+    if (launcherExe.isBlank()) {
+        dependsOn(brandWindowsLauncher)
+        into("assets") { from(brandedLauncher) }
+    }
     dependsOn(upsideDownTranslate)
     dependsOn(createLocaleNamesResourceBundle)
     dependsOn(createLanguageList)
@@ -300,7 +330,7 @@ val makeDeb = tasks.register("makeDeb", CreateDeb::class) {
     releaseType.set(debChannel)
     launcherClassName.set("com.ddjyx.neohmcl.Launcher")
     appShFile.set(layout.file(provider { artifactFile("sh") }))
-    iconFile.set(layout.projectDirectory.file("image/hmcl.png"))
+    iconFile.set(launcherIconDir.file("icon@8x.png"))
     outputFile.set(debFile)
 
     doLast {
